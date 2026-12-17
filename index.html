@@ -774,6 +774,91 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+    /* MOBILE FIX: keep every section centered and prevent sideways page movement */
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      position: relative;
+    }
+    img, video, iframe, canvas, svg { max-width: 100%; }
+    .page {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    .page.active {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .glass-card, .secret-wrap, .fun-card, .video-container,
+    .emoji-grid, .wish-display {
+      min-width: 0;
+      max-width: min(100%, 760px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    nav {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip !important;
+        overscroll-behavior-x: none;
+      }
+      nav {
+        left: 0; right: 0;
+        gap: 5px;
+        padding: 8px 6px;
+        justify-content: center;
+      }
+      nav button {
+        padding: 6px 9px;
+        font-size: clamp(.62rem, 2.7vw, .75rem);
+        max-width: calc(50vw - 12px);
+      }
+      .page {
+        padding: 112px 12px 100px;
+      }
+      .glass-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+        overflow-wrap: anywhere;
+      }
+      .hero-title, .hero-name, .section-title, .msg-title,
+      .secret-heading, .video-title {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .msg-body, .secret-letter, .secret-sub, p {
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+      .page-dots {
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100vw - 24px);
+      }
+      .share-btns { gap: 8px; }
+      .share-btn { max-width: 100%; padding: 12px 16px; }
+      .video-container { width: 100%; }
+      .heart-hunt { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      /* Disable desktop pointer tilt on touch screens so cards stay straight. */
+      .tilt-card { transform: none !important; }
+    }
+
 
 
     /* ─── CINEMATIC BIRTHDAY INTRO ─── */
