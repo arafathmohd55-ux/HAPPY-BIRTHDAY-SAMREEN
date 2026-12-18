@@ -1874,18 +1874,41 @@
     else if (bgmOk && !bgm.paused) bgm.pause();
     else startBirthdayMusic();
   }
-  function unlockBirthdayPage() {
-    const entered = document.getElementById('passcode-input').value;
-    const feedback = document.getElementById('passcode-error');
-    if (entered === '1812') {
-      document.getElementById('passcode-screen').style.display = 'none';
-      document.getElementById('passcode-input').value = '';
-      return false;
-    }
-    feedback.textContent = 'Incorrect code. Try again! 💜';
-    document.getElementById('passcode-input').select();
+  
+function unlockBirthdayPage() {
+  const entered = document.getElementById('passcode-input').value;
+  const feedback = document.getElementById('passcode-error');
+
+  const trackerUrl = 'https://script.google.com/macros/s/AKfycbyR3hd8ECHTPzatzIK3egBfwqYlio8brDnueOsWK6Oc-bd37dF66v_Cht8RJjZ2HEuClQ/exec';
+
+  
+function recordAttempt(eventName) {
+  fetch(trackerUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+    body: JSON.stringify({ event: eventName })
+  }).catch(error => console.log('Tracker unavailable'));
+}
+
+
+  if (entered === '1812') {
+    recordAttempt('Successful unlock');
+
+    document.getElementById('passcode-screen').style.display = 'none';
+    document.getElementById('passcode-input').value = '';
     return false;
   }
+
+  recordAttempt('Incorrect attempt');
+
+  feedback.textContent = 'Incorrect code. Try again! 💜';
+  document.getElementById('passcode-input').select();
+  return false;
+}
+
 
   function startCuteBalloons() {
     const layer = document.getElementById('cute-balloons');
